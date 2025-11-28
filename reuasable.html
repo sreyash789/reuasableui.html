@@ -1,0 +1,248 @@
+// Button.jsx
+import React from 'react';
+
+const Button = ({ 
+  children, 
+  variant = 'primary', 
+  bgColor = 'bg-blue-600', 
+  textColor = 'text-white', 
+  hoverColor = 'hover:bg-blue-700', 
+  padding = 'px-6 py-3', 
+  rounded = 'rounded-lg',
+  className = '' 
+}) => {
+  const baseStyles = `font-semibold transition-all duration-200 ${padding} ${rounded} ${textColor} ${bgColor} ${hoverColor} ${className}`;
+  const outlineStyles = variant === 'outline' ? 
+    `border-2 border-current bg-transparent ${textColor} hover:bg-current hover:text-white` : 
+    baseStyles;
+
+  return (
+    <button className={outlineStyles}>
+      {children}
+    </button>
+  );
+};
+
+export default Button;
+
+
+jsx
+// Card.jsx
+import React from 'react';
+
+const Card = ({ 
+  title, 
+  children, 
+  bgColor = 'bg-white', 
+  border = 'border border-gray-200', 
+  shadow = 'shadow-lg', 
+  padding = 'p-6', 
+  rounded = 'rounded-xl',
+  titleColor = 'text-gray-900',
+  className = '' 
+}) => {
+  return (
+    <div className={`${bgColor} ${border} ${shadow} ${rounded} ${padding} ${className}`}>
+      {title && (
+        <h3 className={`text-xl font-bold mb-4 ${titleColor}`}>
+          {title}
+        </h3>
+      )}
+      <div className="space-y-3">
+        {children}
+      </div>
+    </div>
+  );
+};
+
+export default Card;
+jsx
+// DashboardPage.jsx
+import React from 'react';
+import Button from './Button';
+import Card from './Card';
+
+const DashboardPage = () => {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-purple-50 py-12 px-6">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        {/* Analytics Card */}
+        <Card 
+          title="Analytics Overview" 
+          bgColor="bg-gradient-to-r from-indigo-500 to-purple-600 text-white"
+          titleColor="text-white"
+          shadow="shadow-2xl"
+          padding="p-8"
+        >
+          <div className="text-3xl font-bold text-white mb-2">24,567</div>
+          <p className="text-indigo-100">Monthly Active Users +12%</p>
+          <Button 
+            variant="primary" 
+            bgColor="bg-white" 
+            textColor="text-indigo-600" 
+            hoverColor="hover:bg-gray-100"
+            padding="px-8 py-4 mt-6"
+            rounded="rounded-full"
+            className="w-full"
+          >
+            View Details →
+          </Button>
+        </Card>
+
+        {/* Quick Actions Card */}
+        <Card 
+          title="Quick Actions" 
+          bgColor="bg-gradient-to-r from-emerald-400 to-teal-500 text-white"
+          titleColor="text-white"
+          shadow="shadow-xl"
+          padding="p-8"
+        >
+          <div className="grid grid-cols-2 gap-4 mt-4">
+            <Button 
+              variant="outline" 
+              textColor="text-white"
+              padding="px-4 py-3"
+              className="border-white"
+            >
+              New Post
+            </Button>
+            <Button 
+              variant="outline" 
+              textColor="text-white"
+              padding="px-4 py-3"
+              className="border-white"
+            >
+              Export
+            </Button>
+          </div>
+        </Card>
+
+        {/* Recent Activity Card */}
+        <Card 
+          title="Recent Activity"
+          shadow="shadow-lg"
+          border="border border-emerald-200"
+          padding="p-8"
+        >
+          <ul className="space-y-3">
+            <li className="flex items-center text-sm text-gray-600">
+              <span className="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+              User registered - 2 mins ago
+            </li>
+            <li className="flex items-center text-sm text-gray-600">
+              <span className="w-2 h-2 bg-blue-400 rounded-full mr-3"></span>
+              Payment processed - 15 mins ago
+            </li>
+          </ul>
+          <Button 
+            bgColor="bg-emerald-500"
+            textColor="text-white"
+            padding="px-6 py-3 mt-6"
+            rounded="rounded-full"
+            className="w-full"
+          >
+            See All Activity
+          </Button>
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+export default DashboardPage;
+
+
+jsx
+// ProfilePage.jsx
+import React from 'react';
+import Button from './Button';
+import Card from './Card';
+
+const ProfilePage = () => {
+  return (
+    <div className="min-h-screen bg-gray-50 py-12 px-6">
+      <div className="max-w-4xl mx-auto space-y-8">
+        
+        {/* Profile Header Card */}
+        <Card 
+          bgColor="bg-gradient-to-r from-slate-800 to-slate-900 text-white"
+          titleColor="text-white"
+          shadow="shadow-2xl"
+          padding="p-10 text-center"
+        >
+          <div className="w-24 h-24 bg-white bg-opacity-20 rounded-full mx-auto mb-6 flex items-center justify-center text-3xl">
+            👤
+          </div>
+          <h1 className="text-4xl font-bold mb-2">Sarah Johnson</h1>
+          <p className="text-slate-300 mb-8">Senior Developer</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button 
+              variant="primary"
+              bgColor="bg-amber-500"
+              textColor="text-white"
+              padding="px-8 py-3"
+              rounded="rounded-full"
+              hoverColor="hover:bg-amber-600"
+            >
+              Edit Profile
+            </Button>
+            <Button 
+              variant="outline"
+              textColor="text-white"
+              padding="px-8 py-3"
+              className="border-white border-opacity-50"
+              hoverColor="hover:bg-white hover:bg-opacity-10"
+            >
+              View Public Profile
+            </Button>
+          </div>
+        </Card>
+
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card 
+            title="Projects"
+            shadow="shadow-md"
+            padding="p-6 text-center"
+            titleColor="text-slate-700"
+          >
+            <div className="text-3xl font-bold text-slate-900 mb-2">47</div>
+            <p className="text-sm text-slate-500">Completed</p>
+          </Card>
+          
+          <Card 
+            title="Contributions"
+            shadow="shadow-md"
+            padding="p-6 text-center"
+            titleColor="text-slate-700"
+          >
+            <div className="text-3xl font-bold text-emerald-600 mb-2">1,247</div>
+            <p className="text-sm text-slate-500">Total Commits</p>
+          </Card>
+          
+          <Card 
+            title="Followers"
+            shadow="shadow-md"
+            padding="p-6 text-center"
+            titleColor="text-slate-700"
+          >
+            <div className="text-3xl font-bold text-blue-600 mb-2">892</div>
+            <p className="text-sm text-slate-500">Active Followers</p>
+            <Button 
+              variant="outline"
+              textColor="text-slate-600"
+              padding="px-4 py-2 mt-4 text-sm"
+              className="w-full border-slate-300"
+            >
+              Follow
+            </Button>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProfilePage;
+
